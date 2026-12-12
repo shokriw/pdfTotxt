@@ -1,65 +1,53 @@
-# PDF-to-Text Converter
+# pdfTotxt
 
-A robust, cross-platform Python utility designed to convert PDF documents into plain text. This tool provides two distinct pathways: direct extraction for native text-based PDFs and OCR processing for scanned or image-based documents.
+Extract text from a digital PDF with Python. Each page is written under a `--- Page N ---` marker.
 
----
+Scanned pages produce no text. The script says so and stops. OCR packages are listed in `requirements.txt` for later work. This repository does not include an OCR script.
 
-## 🚀 Key Features
+## Features
 
-* **Dual Extraction Modes:** Choose between fast direct extraction or high-accuracy OCR.
-* **OCR Integration:** Leverages Tesseract for processing scanned PDFs.
-* **Structure Preservation:** Includes clear page break markers (`--- Page X ---`) to maintain document context.
-* **Cross-Platform:** Works seamlessly on Windows, macOS, and Linux.
+- Reads a text-based PDF with PyPDF2
+- Writes one UTF-8 text file
+- Marks page boundaries
+- Stops with an install hint when the PDF has no text layer
 
----
+## Tech stack
 
-## 🛠️ Quick Start
+- Python 3
+- PyPDF2 3.0.1
 
-### 1. Installation
+## Screenshot
 
-**Python Dependencies:**
+<!-- Take this after a real run on a PDF you created. -->
+
+![Terminal after a successful extraction](docs/extract-success.png)
+
+## Installation
+
 ```bash
+git clone https://github.com/shokriw/pdfTotxt.git
+cd pdfTotxt
+python -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-**System Dependencies:**
-* **macOS:** `brew install tesseract poppler`
-* **Linux (Ubuntu/Debian):** `sudo apt-get install tesseract-ocr poppler-utils`
-* **Windows:** Install [Tesseract OCR](https://github.com/UB-Mannheim/tesseract/wiki) and [Poppler](https://github.com/oschwartz10612/poppler-windows/releases/) (ensure the `bin` folder is added to your PATH).
+On Windows, activate with `.venv\\Scripts\\activate`.
 
-### 2. Execution
+## Usage
 
-| Mode | Command | Best For |
-| :--- | :--- | :--- |
-| **Simple Extraction** | `python simple_pdf_to_text.py` | Native text-based PDFs (Fast) |
-| **Advanced OCR** | `python pdf_to_text.py` | Scanned/Image-based PDFs |
+Put a text-based PDF named `file.pdf` next to the script, then:
 
-> **Note:** Edit the `input_file` variable within the scripts to process your custom files.
-
----
-
-## 📂 Project Structure
-
-```text
-pdftoocr/
-├── box.pdf               # Input sample
-├── box.txt               # Output sample
-├── simple_pdf_to_text.py # Direct extraction script
-├── pdf_to_text.py        # OCR-based extraction script
-├── requirements.txt      # Python dependencies
-└── ...
+```bash
+python simple_pdf_to_text.py
 ```
 
----
+The text is written to `file.txt`.
 
-## 💡 Troubleshooting
+## What this solves
 
-* **Poppler Issues:** Ensure `poppler/bin` is correctly added to your system PATH.
-* **Tesseract Not Found:** Verify the installation path and ensure it is accessible from your command line.
-* **Performance:** While direct extraction is near-instant, OCR processing speed varies based on PDF length and system hardware.
+Copying text out of a multi-page digital PDF by hand drops the page breaks. This script keeps one output file and a visible break between pages.
 
----
+## What I learned
 
-## 📄 License & Contributions
-
-This project is open-source under the **MIT License**. We welcome issues and pull requests to help improve functionality!
+PyPDF2 returns an empty string for a scanned page. Treating that as success writes an empty file. The useful behavior is to stop and say that the file needs OCR.
